@@ -68,6 +68,8 @@ export const PatchSchema = z.object({
   image_url: urlOrEmpty,
 });
 
+const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
+
 export const EventSchema = z.object({
   id: z.number().int().positive(),
   title: z.string().min(1),
@@ -75,6 +77,9 @@ export const EventSchema = z.object({
   type: z.string().min(1),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
   description: z.string(),
+  time: z.string().regex(timePattern).nullable().optional(),
+  endTime: z.string().regex(timePattern).nullable().optional(),
+  location: z.string().max(80).nullable().optional(),
 });
 
 export const ChampionSchema = z.object({
@@ -92,12 +97,26 @@ export const ChampionSchema = z.object({
 export const ItemSchema = z.object({
   id: z.number().int().positive(),
   name: z.string().min(1),
+  name_en: z.string().optional(),
   role: z.enum(["Mid", "Cazador", "Baron", "Support", "Jungla"]),
   tier: z.enum(["S+", "S", "A", "B", "C"]),
   winrate: z.number().min(0).max(100),
   usage: z.number().min(0).max(100),
   type: z.enum(["legendary", "epic", "basic"]),
+  cost: z.number().int().min(0).optional(),
+  image_url: z.union([z.string().url(), z.string().startsWith("/")]).nullable().optional(),
   color: z.string().regex(/^#[0-9A-Fa-f]{6}$/),
+});
+
+export const RuneSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string().min(1),
+  name_en: z.string().optional(),
+  path: z.string().min(1),
+  path_en: z.string().optional(),
+  slot: z.number().int().min(0).optional(),
+  description: z.string(),
+  image_url: z.union([z.string().url(), z.string().startsWith("/")]).nullable().optional(),
 });
 
 export const BuildSchema = z.object({
@@ -106,6 +125,9 @@ export const BuildSchema = z.object({
   role: z.enum(["Mid", "Cazador", "Baron", "Support", "Jungla"]),
   winrate: z.number().min(0).max(100),
   items: z.array(z.string().min(1)).length(5),
+  author: z.string().max(40).optional(),
+  patch: z.string().max(20).optional(),
+  votes: z.number().int().min(0).optional(),
 });
 
 export const DataJsonSchema = z.object({
@@ -132,5 +154,6 @@ export type Patch = z.infer<typeof PatchSchema>;
 export type Event = z.infer<typeof EventSchema>;
 export type Champion = z.infer<typeof ChampionSchema>;
 export type Item = z.infer<typeof ItemSchema>;
+export type Rune = z.infer<typeof RuneSchema>;
 export type Build = z.infer<typeof BuildSchema>;
 export type DataJson = z.infer<typeof DataJsonSchema>;

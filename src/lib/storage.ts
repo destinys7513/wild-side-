@@ -1,3 +1,4 @@
+import { NIVELES } from "./levels";
 import type { DataJson } from "./validation";
 import { DataJsonSchema } from "./validation";
 
@@ -82,6 +83,9 @@ export interface Event {
   type: string;
   color: string;
   description: string;
+  time?: string | null;
+  endTime?: string | null;
+  location?: string | null;
 }
 
 export interface Champion {
@@ -99,12 +103,26 @@ export interface Champion {
 export interface Item {
   id: number;
   name: string;
+  name_en?: string;
   role: string;
   tier: string;
   winrate: number;
   usage: number;
   type: string;
   color: string;
+  cost?: number;
+  image_url?: string | null;
+}
+
+export interface Rune {
+  id: number;
+  name: string;
+  name_en?: string;
+  path: string;
+  path_en?: string;
+  slot?: number;
+  description: string;
+  image_url?: string | null;
 }
 
 export interface Build {
@@ -113,6 +131,12 @@ export interface Build {
   role: string;
   winrate: number;
   items: string[];
+  /** Autor que publicó el equipamiento, si el equipo lo firma. */
+  author?: string;
+  /** Parche al que pertenece el equipamiento. */
+  patch?: string;
+  /** Votos que ya trae publicado el equipamiento. */
+  votes?: number;
 }
 
 export interface Database {
@@ -514,13 +538,8 @@ export function getLeaderboard(): LeaderboardEntry[] {
 }
 
 export function getLevel(points: number): { name: string; min: number; max: number; color: string } {
-  const levels = [
-    { name: "Bronce", min: 0, max: 500, color: "#CD7F32" },
-    { name: "Plata", min: 500, max: 1500, color: "#C0C0C0" },
-    { name: "Oro", min: 1500, max: 3500, color: "#EAB308" },
-    { name: "Platino", min: 3500, max: Infinity, color: "#22C55E" },
-  ];
-  return levels.find((l) => points >= l.min && points <= l.max) ?? levels[0];
+  const level = NIVELES.find((l) => points >= l.min && points <= l.max) ?? NIVELES[0];
+  return { name: level.name, min: level.min, max: level.max, color: level.color };
 }
 
 export function getUserStats(userId: string): {
@@ -538,16 +557,17 @@ export function getUserStats(userId: string): {
     return {
       puntosTotales: 0,
       puntosMensuales: 0,
-      nivel: "Bronce",
-      nivelMin: 0,
-      siguienteNivel: "Plata",
-      siguienteNivelMin: 500,
+      nivel: NIVELES[0].name,
+      nivelMin: NIVELES[0].min,
+      siguienteNivel: NIVELES[1]?.name ?? null,
+      siguienteNivelMin: NIVELES[1]?.min ?? null,
       progreso: 0,
-      puntosParaSiguiente: 500,
+      puntosParaSiguiente: NIVELES[1]?.min ?? 0,
     };
   }
   const level = getLevel(user.puntosTotales);
-  const nextLevel = level.max === Infinity ? null : level.name === "Bronce" ? "Plata" : level.name === "Plata" ? "Oro" : "Platino";
+  const index = NIVELES.findIndex((entry) => entry.name === level.name);
+  const nextLevel = NIVELES[index + 1]?.name ?? null;
   const nextLevelMin = level.max === Infinity ? null : level.max;
   const progreso = level.max === Infinity ? 100 : ((user.puntosTotales - level.min) / (level.max - level.min)) * 100;
   const puntosParaSiguiente = level.max === Infinity ? 0 : level.max - user.puntosTotales;

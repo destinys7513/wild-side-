@@ -22,7 +22,7 @@ export default function NotFound() {
         </div>
         <div className="text-8xl font-black text-white/10 mb-4 leading-none">404</div>
         <h1 className="text-2xl font-bold text-white mb-3">Página no encontrada</h1>
-        <p className="text-[#A5B4FC]/60 text-sm leading-relaxed mb-8">
+        <p className="text-[#9FAEDC] text-sm leading-relaxed mb-8">
           Esta ruta no existe en WR Hub. Puede que haya sido movida o simplemente no esté disponible.
         </p>
         <Button

@@ -1,0 +1,33 @@
+{
+  "name": "WR Hub – Wild Rift",
+  "short_name": "WR Hub",
+  "description": "Tier lists, builds, parches, calendario, torneos y comunidad de Wild Rift.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080F2A",
+  "theme_color": "#080F2A",
+  "categories": ["games", "sports", "news"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

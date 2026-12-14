@@ -6,6 +6,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import {
   fetchAdminCanjes,
   completarCanje,
+  registrarCanje,
   fetchAdminRecompensas,
   crearRecompensa,
   actualizarRecompensa,
@@ -171,6 +172,41 @@ export default function PuntosAdmin() {
     catch (err) { alert(err instanceof Error ? err.message : "Error."); }
   }
 
+  // ── Registrar canje (solo el admin) ────────────────────────
+  const [canjeOpen, setCanjeOpen] = useState(false);
+  const [canjeUserId, setCanjeUserId] = useState("");
+  const [canjeRewardId, setCanjeRewardId] = useState<number | "">("");
+  const [canjeError, setCanjeError] = useState("");
+  const [canjeSaving, setCanjeSaving] = useState(false);
+
+  const canjeUser = usuarios.find((u) => u.id === canjeUserId) ?? null;
+  const canjeReward = recompensas.find((r) => r.id === Number(canjeRewardId)) ?? null;
+  const canjeRestante = canjeUser && canjeReward ? canjeUser.puntosTotales - canjeReward.costoPuntos : 0;
+
+  function openCanje() {
+    setCanjeUserId(usuarios[0]?.id ?? "");
+    setCanjeRewardId(recompensas.find((r) => r.activa)?.id ?? "");
+    setCanjeError("");
+    setCanjeOpen(true);
+  }
+
+  async function handleRegistrarCanje() {
+    if (!canjeUserId) { setCanjeError("Elige un miembro."); return; }
+    if (canjeRewardId === "") { setCanjeError("Elige una recompensa."); return; }
+    setCanjeSaving(true);
+    setCanjeError("");
+    try {
+      await registrarCanje(canjeUserId, Number(canjeRewardId));
+      refresh("canjes");
+      refresh("usuarios");
+      setCanjeOpen(false);
+    } catch (err) {
+      setCanjeError(err instanceof Error ? err.message : "Error al registrar el canje.");
+    } finally {
+      setCanjeSaving(false);
+    }
+  }
+
   // ── User points editing ────────────────────────────────────
   const [editingUserId, setEditingUserId] = useState<string | null>(null);
   const [userPts, setUserPts] = useState({ puntosTotales: 0, puntosMensuales: 0 });
@@ -206,8 +242,8 @@ export default function PuntosAdmin() {
     { id: "usuarios", label: "Usuarios y puntos", icon: Users },
   ];
 
-  const inputCls = "bg-[#0B1635] border-white/10 text-white";
-  const selectCls = "w-full h-10 rounded-md bg-[#0B1635] border border-white/10 text-white px-3 text-sm";
+  const inputCls = "bg-[#080F2A] border-white/10 text-white";
+  const selectCls = "w-full h-10 rounded-md bg-[#080F2A] border border-white/10 text-white px-3 text-sm";
 
   if (loading) return <div className="flex items-center justify-center h-64">Cargando...</div>;
 
@@ -215,20 +251,20 @@ export default function PuntosAdmin() {
     <div className="space-y-5">
       <div>
         <h2 className="text-white font-semibold">Sistema de Puntos</h2>
-        <p className="text-[#A5B4FC]/50 text-xs mt-0.5">
+        <p className="text-[#95A4D2] text-xs mt-0.5">
           Gestiona canjes, recompensas, retos y los puntos de cada usuario
         </p>
       </div>
 
       {/* Sub-tabs */}
-      <div className="flex gap-1 bg-[#0B1635] border border-white/10 rounded-xl p-1 w-fit flex-wrap">
+      <div className="flex gap-1 bg-[#080F2A] border border-white/10 rounded-xl p-1 w-fit flex-wrap">
         {subTabs.map((t) => (
           <button
             key={t.id}
             data-testid={`puntos-subtab-${t.id}`}
             onClick={() => setSub(t.id)}
             className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all ${
-              sub === t.id ? "bg-primary text-white" : "text-[#A5B4FC] hover:text-white"
+              sub === t.id ? "bg-primary text-white" : "text-[#B9C6EE] hover:text-white"
             }`}
           >
             <t.icon className="w-4 h-4" />
@@ -239,12 +275,22 @@ export default function PuntosAdmin() {
 
       {/* ── CANJES ── */}
       {sub === "canjes" && (
-        <div className="bg-[#1D2B64] rounded-xl border border-white/10 overflow-hidden">
-          <div className="px-5 py-3 border-b border-white/10 text-[#A5B4FC]/50 text-xs">
-            {canjes.length} canjes — marca como entregado cuando el usuario reciba su recompensa
+        <div className="surface rounded-xl border border-white/10 overflow-hidden">
+          <div className="px-5 py-3 border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
+            <span className="text-[#95A4D2] text-xs">
+              {canjes.length} canjes — solo tú los registras y marcas la entrega
+            </span>
+            <Button
+              size="sm"
+              onClick={openCanje}
+              data-testid="button-nuevo-canje"
+              className="bg-primary/20 text-primary hover:bg-primary/30 border-0 h-8"
+            >
+              <Plus className="w-4 h-4 mr-1" /> Registrar canje
+            </Button>
           </div>
           {canjes.length === 0 ? (
-            <div className="py-16 text-center text-[#A5B4FC]/40">
+            <div className="py-16 text-center text-[#8E9DCB]">
               <Clock className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p className="text-sm">No hay canjes todavía.</p>
             </div>
@@ -256,7 +302,7 @@ export default function PuntosAdmin() {
                     <div className="text-white text-sm font-medium truncate">
                       {c.recompensaTitulo ?? "Recompensa eliminada"}
                     </div>
-                    <div className="text-[#A5B4FC]/40 text-xs">
+                    <div className="text-[#8E9DCB] text-xs">
                       {c.username ?? "—"} · {c.costoPuntos ?? 0} pts · {new Date(c.fechaCanje).toLocaleDateString()}
                     </div>
                   </div>
@@ -289,9 +335,9 @@ export default function PuntosAdmin() {
               <Plus className="w-4 h-4 mr-1" /> Nueva recompensa
             </Button>
           </div>
-          <div className="bg-[#1D2B64] rounded-xl border border-white/10 overflow-hidden">
+          <div className="surface rounded-xl border border-white/10 overflow-hidden">
             {recompensas.length === 0 ? (
-              <div className="py-16 text-center text-[#A5B4FC]/40">
+              <div className="py-16 text-center text-[#8E9DCB]">
                 <Gift className="w-10 h-10 mx-auto mb-3 opacity-30" />
                 <p className="text-sm">No hay recompensas. Agrega la primera.</p>
               </div>
@@ -302,9 +348,9 @@ export default function PuntosAdmin() {
                     <div className="flex-1 min-w-0">
                       <div className="text-white text-sm font-medium truncate">
                         {r.titulo}
-                        {!r.activa && <span className="text-[#A5B4FC]/40 text-xs ml-2">(oculta)</span>}
+                        {!r.activa && <span className="text-[#8E9DCB] text-xs ml-2">(oculta)</span>}
                       </div>
-                      <div className="text-[#A5B4FC]/40 text-xs truncate">{r.costoPuntos} pts · {r.descripcion}</div>
+                      <div className="text-[#8E9DCB] text-xs truncate">{r.costoPuntos} pts · {r.descripcion}</div>
                     </div>
                     <div className="flex gap-1.5">
                       <button onClick={() => openEditReward(r)} data-testid={`button-edit-recompensa-${r.id}`} className="w-7 h-7 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary flex items-center justify-center" title="Editar">
@@ -330,9 +376,9 @@ export default function PuntosAdmin() {
               <Plus className="w-4 h-4 mr-1" /> Nuevo reto
             </Button>
           </div>
-          <div className="bg-[#1D2B64] rounded-xl border border-white/10 overflow-hidden">
+          <div className="surface rounded-xl border border-white/10 overflow-hidden">
             {retos.length === 0 ? (
-              <div className="py-16 text-center text-[#A5B4FC]/40">
+              <div className="py-16 text-center text-[#8E9DCB]">
                 <Target className="w-10 h-10 mx-auto mb-3 opacity-30" />
                 <p className="text-sm">No hay retos. Los retos se muestran en "Cómo Ganar Puntos".</p>
               </div>
@@ -342,7 +388,7 @@ export default function PuntosAdmin() {
                   <div key={r.id} className="flex items-center gap-4 px-5 py-3.5 hover:bg-white/5">
                     <div className="flex-1 min-w-0">
                       <div className="text-white text-sm font-medium truncate">{r.titulo}</div>
-                      <div className="text-[#A5B4FC]/40 text-xs truncate">+{r.puntosRecompensa} pts · {r.tipo} · {r.descripcion}</div>
+                      <div className="text-[#8E9DCB] text-xs truncate">+{r.puntosRecompensa} pts · {r.tipo} · {r.descripcion}</div>
                     </div>
                     <div className="flex gap-1.5">
                       <button onClick={() => openEditReto(r)} data-testid={`button-edit-reto-${r.id}`} className="w-7 h-7 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary flex items-center justify-center" title="Editar">
@@ -362,12 +408,12 @@ export default function PuntosAdmin() {
 
       {/* ── USUARIOS ── */}
       {sub === "usuarios" && (
-        <div className="bg-[#1D2B64] rounded-xl border border-white/10 overflow-hidden">
-          <div className="px-5 py-3 border-b border-white/10 text-[#A5B4FC]/50 text-xs">
+        <div className="surface rounded-xl border border-white/10 overflow-hidden">
+          <div className="px-5 py-3 border-b border-white/10 text-[#95A4D2] text-xs">
             {usuarios.length} cuentas registradas — edita puntos manualmente si es necesario
           </div>
           {usuarios.length === 0 ? (
-            <div className="py-16 text-center text-[#A5B4FC]/40">
+            <div className="py-16 text-center text-[#8E9DCB]">
               <Users className="w-10 h-10 mx-auto mb-3 opacity-30" />
               <p className="text-sm">No hay usuarios registrados todavía.</p>
             </div>
@@ -381,7 +427,7 @@ export default function PuntosAdmin() {
                         <div className="text-white text-sm font-medium">{u.username ?? "—"}</div>
                       </div>
                       <div>
-                        <label className="block text-[#A5B4FC]/50 text-xs mb-1">Totales</label>
+                        <label className="block text-[#95A4D2] text-xs mb-1">Totales</label>
                         <Input
                           type="number"
                           data-testid={`input-puntos-totales-${u.id}`}
@@ -391,7 +437,7 @@ export default function PuntosAdmin() {
                         />
                       </div>
                       <div>
-                        <label className="block text-[#A5B4FC]/50 text-xs mb-1">Del mes</label>
+                        <label className="block text-[#95A4D2] text-xs mb-1">Del mes</label>
                         <Input
                           type="number"
                           data-testid={`input-puntos-mensuales-${u.id}`}
@@ -403,7 +449,7 @@ export default function PuntosAdmin() {
                       <Button size="sm" disabled={userSaving} onClick={handleSaveUser} data-testid={`button-save-user-${u.id}`} className="bg-primary hover:bg-primary/90 text-white h-9">
                         <Save className="w-4 h-4 mr-1" /> Guardar
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => setEditingUserId(null)} className="text-[#A5B4FC]/60 h-9">
+                      <Button size="sm" variant="ghost" onClick={() => setEditingUserId(null)} className="text-[#9FAEDC] h-9">
                         Cancelar
                       </Button>
                     </div>
@@ -411,7 +457,7 @@ export default function PuntosAdmin() {
                     <div className="flex items-center gap-4">
                       <div className="flex-1 min-w-0">
                         <div className="text-white text-sm font-medium truncate">{u.username ?? "—"}</div>
-                        <div className="text-[#A5B4FC]/40 text-xs">
+                        <div className="text-[#8E9DCB] text-xs">
                           {u.puntosTotales} pts totales · {u.puntosMensuales} pts del mes
                         </div>
                       </div>
@@ -427,28 +473,101 @@ export default function PuntosAdmin() {
         </div>
       )}
 
+      {/* ── Registrar canje dialog ── */}
+      <Dialog open={canjeOpen} onOpenChange={setCanjeOpen}>
+        <DialogContent className="surface border-white/10 text-white">
+          <DialogHeader>
+            <DialogTitle>Registrar canje</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-3">
+            <p className="text-[#9FAEDC] text-xs">
+              Elige quién cumplió la meta y qué recompensa recibe. Se descuentan sus puntos automáticamente.
+            </p>
+            <div>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Miembro</label>
+              <select
+                data-testid="select-canje-usuario"
+                value={canjeUserId}
+                onChange={(e) => setCanjeUserId(e.target.value)}
+                className={selectCls}
+              >
+                {usuarios.length === 0 && <option value="">No hay miembros registrados</option>}
+                {usuarios.map((u) => (
+                  <option key={u.id} value={u.id}>
+                    {u.username ?? "—"} · {u.puntosTotales} pts
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Recompensa</label>
+              <select
+                data-testid="select-canje-recompensa"
+                value={canjeRewardId}
+                onChange={(e) => setCanjeRewardId(e.target.value === "" ? "" : Number(e.target.value))}
+                className={selectCls}
+              >
+                {recompensas.filter((r) => r.activa).length === 0 && (
+                  <option value="">No hay recompensas activas</option>
+                )}
+                {recompensas.filter((r) => r.activa).map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.titulo} · {r.costoPuntos} pts
+                  </option>
+                ))}
+              </select>
+            </div>
+            {canjeUser && canjeReward && (
+              <div
+                className={`text-xs rounded-lg px-3 py-2 border ${
+                  canjeRestante >= 0
+                    ? "text-[#B9C6EE] bg-white/5 border-white/10"
+                    : "text-red-400 bg-red-500/10 border-red-500/20"
+                }`}
+              >
+                {canjeRestante >= 0
+                  ? `Le quedarán ${canjeRestante} pts después del canje.`
+                  : `Le faltan ${Math.abs(canjeRestante)} pts para esta recompensa.`}
+              </div>
+            )}
+            {canjeError && <p className="text-red-400 text-xs">{canjeError}</p>}
+            <div className="flex justify-end gap-2 pt-2">
+              <Button variant="ghost" onClick={() => setCanjeOpen(false)} className="text-[#9FAEDC]">Cancelar</Button>
+              <Button
+                disabled={canjeSaving}
+                onClick={handleRegistrarCanje}
+                data-testid="button-save-canje"
+                className="bg-primary hover:bg-primary/90 text-white"
+              >
+                <Save className="w-4 h-4 mr-1" /> {canjeSaving ? "Registrando..." : "Registrar y descontar"}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       {/* ── Reward dialog ── */}
       <Dialog open={rewardOpen} onOpenChange={setRewardOpen}>
-        <DialogContent className="bg-[#1D2B64] border-white/10 text-white">
+        <DialogContent className="surface border-white/10 text-white">
           <DialogHeader>
             <DialogTitle>{editingReward ? "Editar recompensa" : "Nueva recompensa"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             <div>
-              <label className="block text-[#A5B4FC] text-sm mb-1">Título</label>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Título</label>
               <Input data-testid="input-reward-titulo" value={rewardForm.titulo} onChange={(e) => setRewardForm({ ...rewardForm, titulo: e.target.value })} className={inputCls} />
             </div>
             <div>
-              <label className="block text-[#A5B4FC] text-sm mb-1">Descripción</label>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Descripción</label>
               <Input data-testid="input-reward-descripcion" value={rewardForm.descripcion} onChange={(e) => setRewardForm({ ...rewardForm, descripcion: e.target.value })} className={inputCls} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[#A5B4FC] text-sm mb-1">Costo (puntos)</label>
+                <label className="block text-[#B9C6EE] text-sm mb-1">Costo (puntos)</label>
                 <Input type="number" data-testid="input-reward-costo" value={rewardForm.costoPuntos} onChange={(e) => setRewardForm({ ...rewardForm, costoPuntos: Number(e.target.value) })} className={inputCls} />
               </div>
               <div>
-                <label className="block text-[#A5B4FC] text-sm mb-1">Estado</label>
+                <label className="block text-[#B9C6EE] text-sm mb-1">Estado</label>
                 <select data-testid="select-reward-activa" value={rewardForm.activa ? "1" : "0"} onChange={(e) => setRewardForm({ ...rewardForm, activa: e.target.value === "1" })} className={selectCls}>
                   <option value="1">Visible</option>
                   <option value="0">Oculta</option>
@@ -456,12 +575,12 @@ export default function PuntosAdmin() {
               </div>
             </div>
             <div>
-              <label className="block text-[#A5B4FC] text-sm mb-1">URL de imagen (opcional)</label>
+              <label className="block text-[#B9C6EE] text-sm mb-1">URL de imagen (opcional)</label>
               <Input data-testid="input-reward-imagen" value={rewardForm.imagenUrl} onChange={(e) => setRewardForm({ ...rewardForm, imagenUrl: e.target.value })} className={inputCls} placeholder="https://..." />
             </div>
             {rewardError && <p className="text-red-400 text-xs">{rewardError}</p>}
             <div className="flex justify-end gap-2 pt-2">
-              <Button variant="ghost" onClick={() => setRewardOpen(false)} className="text-[#A5B4FC]/60">Cancelar</Button>
+              <Button variant="ghost" onClick={() => setRewardOpen(false)} className="text-[#9FAEDC]">Cancelar</Button>
               <Button disabled={rewardSaving} onClick={handleSaveReward} data-testid="button-save-recompensa" className="bg-primary hover:bg-primary/90 text-white">
                 <Save className="w-4 h-4 mr-1" /> {rewardSaving ? "Guardando..." : "Guardar"}
               </Button>
@@ -472,26 +591,26 @@ export default function PuntosAdmin() {
 
       {/* ── Reto dialog ── */}
       <Dialog open={retoOpen} onOpenChange={setRetoOpen}>
-        <DialogContent className="bg-[#1D2B64] border-white/10 text-white">
+        <DialogContent className="surface border-white/10 text-white">
           <DialogHeader>
             <DialogTitle>{editingReto ? "Editar reto" : "Nuevo reto"}</DialogTitle>
           </DialogHeader>
           <div className="space-y-3">
             <div>
-              <label className="block text-[#A5B4FC] text-sm mb-1">Título</label>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Título</label>
               <Input data-testid="input-reto-titulo" value={retoForm.titulo} onChange={(e) => setRetoForm({ ...retoForm, titulo: e.target.value })} className={inputCls} />
             </div>
             <div>
-              <label className="block text-[#A5B4FC] text-sm mb-1">Descripción</label>
+              <label className="block text-[#B9C6EE] text-sm mb-1">Descripción</label>
               <Input data-testid="input-reto-descripcion" value={retoForm.descripcion} onChange={(e) => setRetoForm({ ...retoForm, descripcion: e.target.value })} className={inputCls} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[#A5B4FC] text-sm mb-1">Puntos</label>
+                <label className="block text-[#B9C6EE] text-sm mb-1">Puntos</label>
                 <Input type="number" data-testid="input-reto-puntos" value={retoForm.puntosRecompensa} onChange={(e) => setRetoForm({ ...retoForm, puntosRecompensa: Number(e.target.value) })} className={inputCls} />
               </div>
               <div>
-                <label className="block text-[#A5B4FC] text-sm mb-1">Tipo</label>
+                <label className="block text-[#B9C6EE] text-sm mb-1">Tipo</label>
                 <select data-testid="select-reto-tipo" value={retoForm.tipo} onChange={(e) => setRetoForm({ ...retoForm, tipo: e.target.value })} className={selectCls}>
                   {RETO_TIPOS.map((t) => <option key={t} value={t}>{t}</option>)}
                 </select>
@@ -499,7 +618,7 @@ export default function PuntosAdmin() {
             </div>
             {retoError && <p className="text-red-400 text-xs">{retoError}</p>}
             <div className="flex justify-end gap-2 pt-2">
-              <Button variant="ghost" onClick={() => setRetoOpen(false)} className="text-[#A5B4FC]/60">Cancelar</Button>
+              <Button variant="ghost" onClick={() => setRetoOpen(false)} className="text-[#9FAEDC]">Cancelar</Button>
               <Button disabled={retoSaving} onClick={handleSaveReto} data-testid="button-save-reto" className="bg-primary hover:bg-primary/90 text-white">
                 <Save className="w-4 h-4 mr-1" /> {retoSaving ? "Guardando..." : "Guardar"}
               </Button>

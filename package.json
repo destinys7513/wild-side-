@@ -7,7 +7,11 @@
     "dev": "vite --config vite.config.ts --host 0.0.0.0",
     "build": "vite build --config vite.config.ts",
     "serve": "vite preview --config vite.config.ts --host 0.0.0.0",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "check:visual": "node scripts/check-visual-budget.mjs",
+    "test": "vitest run",
+    "sync": "node scripts/sync-wildrift.mjs",
+    "upload": "node scripts/upload-assets.mjs"
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -67,7 +71,13 @@
     "typescript": "^5.9.3",
     "vaul": "^1.1.2",
     "vite": "^7.3.0",
+    "vitest": "^5.1.2",
     "wouter": "^3.3.5",
     "zod": "^3.25.76"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@supabase/supabase-js": "^2.119.2"
   }
 }

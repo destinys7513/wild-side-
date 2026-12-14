@@ -23,6 +23,16 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        // El vendor pesado va aparte para que el bundle de entrada quede ligero
+        // y se cachee por separado entre despliegues.
+        manualChunks: {
+          react: ["react", "react-dom"],
+          supabase: ["@supabase/supabase-js"],
+        },
+      },
+    },
   },
   server: {
     port,

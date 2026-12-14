@@ -1,49 +1,46 @@
 import { useEffect } from "react";
-import { refreshContentFromJSON, getContentVersion } from "@/lib/storage";
+import { supabase } from "@/lib/supabase";
 
-const APP_VERSION_KEY = "wildside_app_version";
-const DATA_URL = "/data.json";
+const CONTENT_STAMP_KEY = "wildside_content_stamp";
 
-async function fetchDataVersion() {
-  try {
-    const response = await fetch(DATA_URL, { cache: "no-cache" });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return data.version ?? null;
-  } catch {
-    return null;
-  }
+async function fetchContentStamp(): Promise<string | null> {
+  if (!supabase) return null;
+
+  const { data, error } = await supabase
+    .from("content")
+    .select("updated_at")
+    .order("updated_at", { ascending: false })
+    .limit(1);
+
+  if (error || !data || data.length === 0) return null;
+  return (data[0] as { updated_at: string }).updated_at;
 }
 
+/**
+ * Cuando el admin guarda un cambio de contenido, todos los navegadores abiertos
+ * se recargan solos en la siguiente comprobación (cada 5 minutos).
+ */
 export function useUpdateChecker() {
   useEffect(() => {
     let mounted = true;
 
     async function checkForUpdates() {
       try {
-        const fileVersion = await fetchDataVersion();
-        if (!fileVersion || !mounted) return;
+        const stamp = await fetchContentStamp();
+        if (!stamp || !mounted) return;
 
-        const storedVersion = localStorage.getItem(APP_VERSION_KEY);
-
-        if (!storedVersion) {
-          localStorage.setItem(APP_VERSION_KEY, fileVersion);
+        const stored = localStorage.getItem(CONTENT_STAMP_KEY);
+        if (!stored) {
+          localStorage.setItem(CONTENT_STAMP_KEY, stamp);
           return;
         }
 
-        if (fileVersion !== storedVersion) {
-          console.log(`[UpdateChecker] New version detected: ${storedVersion} -> ${fileVersion}`);
-
-          await refreshContentFromJSON();
-          localStorage.removeItem("wildside_content");
-          localStorage.setItem(APP_VERSION_KEY, fileVersion);
-
-          if (mounted) {
-            window.location.reload();
-          }
+        if (stamp !== stored) {
+          localStorage.setItem(CONTENT_STAMP_KEY, stamp);
+          if (mounted) window.location.reload();
         }
       } catch (error) {
-        console.error("[UpdateChecker] Error checking for updates:", error);
+        console.error("[UpdateChecker] Error comprobando cambios de contenido:", error);
       }
     }
 
@@ -59,17 +56,9 @@ export function useUpdateChecker() {
 }
 
 export function getCurrentVersion(): string | null {
-  return localStorage.getItem(APP_VERSION_KEY);
+  return localStorage.getItem(CONTENT_STAMP_KEY);
 }
 
 export function forceUpdate() {
-  refreshContentFromJSON()
-    .then(() => {
-      localStorage.removeItem("wildside_content");
-      localStorage.setItem(APP_VERSION_KEY, getContentVersion());
-      window.location.reload();
-    })
-    .catch(() => {
-      window.location.reload();
-    });
+  window.location.reload();
 }

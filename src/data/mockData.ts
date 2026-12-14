@@ -234,20 +234,20 @@ export const calendarEvents = [
   { id: 5, date: "2026-04-28", title: "Patch 7.2 Preview", type: "Preview", color: "#6B7280", description: "Notas previas del Patch 7.2. Conoce los cambios antes de que lleguen." },
   { id: 6, date: "2026-05-01", title: "Mid-Split Temporada 7", type: "Temporada", color: "#F97316", description: "Comienza la segunda mitad de la Temporada 7. Nuevas misiones y recompensas." },
   { id: 7, date: "2026-05-12", title: "Patch 7.2 Release", type: "Parche", color: "#5B21B6", description: "Lanzamiento del Patch 7.2 con nuevos ajustes de balance y contenido." },
-  { id: 8, date: "2026-04-05", title: "Login Diario Especial", type: "Evento", color: "#22C55E", description: "Recompensa especial de inicio de sesión por el comienzo de la semana." },
+  { id: 8, date: "2026-04-05", title: "Inicio de sesión diario especial", type: "Evento", color: "#22C55E", description: "Recompensa especial de inicio de sesión por el comienzo de la semana." },
 ];
 
 export const leaderboard = [
-  { rank: 1, username: "DragonSlayerPro", points: 8420, level: "Platino" },
-  { rank: 2, username: "WildRiftGod", points: 7890, level: "Platino" },
-  { rank: 3, username: "AhriMaestro", points: 7340, level: "Platino" },
-  { rank: 4, username: "JunglaBestia", points: 6780, level: "Platino" },
-  { rank: 5, username: "LuxLauncher", points: 6210, level: "Oro" },
-  { rank: 6, username: "BlitzGrabber", points: 5890, level: "Oro" },
-  { rank: 7, username: "MidlaneKing", points: 5340, level: "Oro" },
-  { rank: 8, username: "JinxCarryMe", points: 4970, level: "Oro" },
-  { rank: 9, username: "SupportHero", points: 4420, level: "Plata" },
-  { rank: 10, username: "TopLaneGod", points: 3980, level: "Plata" },
+  { rank: 1, username: "DragonSlayerPro", points: 8420, level: "Leyenda" },
+  { rank: 2, username: "WildRiftGod", points: 7890, level: "Leyenda" },
+  { rank: 3, username: "AhriMaestro", points: 7340, level: "Leyenda" },
+  { rank: 4, username: "JunglaBestia", points: 6780, level: "Leyenda" },
+  { rank: 5, username: "LuxLauncher", points: 6210, level: "Leyenda" },
+  { rank: 6, username: "BlitzGrabber", points: 5890, level: "Guardián" },
+  { rank: 7, username: "MidlaneKing", points: 5340, level: "Guardián" },
+  { rank: 8, username: "JinxCarryMe", points: 4970, level: "Guardián" },
+  { rank: 9, username: "SupportHero", points: 4420, level: "Guardián" },
+  { rank: 10, username: "TopLaneGod", points: 3980, level: "Pilar" },
 ];
 
 export const recentMatches = [

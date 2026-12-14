@@ -75,11 +75,11 @@
   --elevate-2: rgba(255,255,255, .09);
 
   --background: 222 71% 13%;
-  --foreground: 251 100% 97%;
-  --border: 224 40% 28%;
-  --card: 224 54% 25%;
+  --foreground: 240 62% 95%;
+  --border: 224 34% 24%;
+  --card: 224 44% 19%;
   --card-foreground: 251 100% 97%;
-  --card-border: 224 40% 30%;
+  --card-border: 224 36% 26%;
   --sidebar: 222 71% 11%;
   --sidebar-foreground: 251 100% 97%;
   --sidebar-border: 224 40% 25%;
@@ -91,23 +91,37 @@
   --popover: 224 54% 25%;
   --popover-foreground: 251 100% 97%;
   --popover-border: 224 40% 30%;
-  --primary: 263 70% 42%;
+  --primary: 263 62% 44%;
   --primary-foreground: 251 100% 97%;
-  --secondary: 224 54% 30%;
+  /* Texto con el color de marca: más claro que `--primary` para que se lea
+     sobre el fondo oscuro (8:1 de contraste en lugar de 2.3:1). */
+  --primary-text: 263 85% 78%;
+  --secondary: 224 44% 22%;
   --secondary-foreground: 251 100% 97%;
-  --muted: 222 60% 18%;
-  --muted-foreground: 231 92% 82%;
-  --accent: 263 70% 42%;
+  --muted: 222 52% 14%;
+  --muted-foreground: 231 68% 78%;
+  --accent: 263 62% 44%;
   --accent-foreground: 251 100% 97%;
   --destructive: 0 63% 50%;
   --destructive-foreground: 251 100% 97%;
   --input: 224 40% 28%;
-  --ring: 263 70% 42%;
+  --ring: 263 62% 44%;
   --chart-1: 263 70% 42%;
   --chart-2: 231 92% 82%;
   --chart-3: 48 95% 60%;
   --chart-4: 142 70% 45%;
   --chart-5: 0 63% 50%;
+
+  /* Tonos vibrantes: un solo sitio para los acentos de tarjeta, brillo y borde. */
+  --tone-violet: 265 85% 62%;
+  --tone-blue: 217 92% 62%;
+  --tone-gold: 45 95% 55%;
+  --tone-emerald: 152 72% 48%;
+  --tone-rose: 348 85% 62%;
+  --tone-slate: 215 22% 66%;
+
+  /* Relleno base de las tarjetas nuevas (`Card`). */
+  --ui-pad: 1.5rem;
 
   --app-font-sans: 'Inter', sans-serif;
   --app-font-serif: Georgia, serif;
@@ -141,11 +155,11 @@
   --elevate-2: rgba(255,255,255, .09);
 
   --background: 222 71% 13%;
-  --foreground: 251 100% 97%;
-  --border: 224 40% 28%;
-  --card: 224 54% 25%;
+  --foreground: 240 62% 95%;
+  --border: 224 34% 24%;
+  --card: 224 44% 19%;
   --card-foreground: 251 100% 97%;
-  --card-border: 224 40% 30%;
+  --card-border: 224 36% 26%;
   --sidebar: 222 71% 11%;
   --sidebar-foreground: 251 100% 97%;
   --sidebar-border: 224 40% 25%;
@@ -157,23 +171,37 @@
   --popover: 224 54% 25%;
   --popover-foreground: 251 100% 97%;
   --popover-border: 224 40% 30%;
-  --primary: 263 70% 42%;
+  --primary: 263 62% 44%;
   --primary-foreground: 251 100% 97%;
-  --secondary: 224 54% 30%;
+  /* Texto con el color de marca: más claro que `--primary` para que se lea
+     sobre el fondo oscuro (8:1 de contraste en lugar de 2.3:1). */
+  --primary-text: 263 85% 78%;
+  --secondary: 224 44% 22%;
   --secondary-foreground: 251 100% 97%;
-  --muted: 222 60% 18%;
-  --muted-foreground: 231 92% 82%;
-  --accent: 263 70% 42%;
+  --muted: 222 52% 14%;
+  --muted-foreground: 231 68% 78%;
+  --accent: 263 62% 44%;
   --accent-foreground: 251 100% 97%;
   --destructive: 0 63% 50%;
   --destructive-foreground: 251 100% 97%;
   --input: 224 40% 28%;
-  --ring: 263 70% 42%;
+  --ring: 263 62% 44%;
   --chart-1: 263 70% 42%;
   --chart-2: 231 92% 82%;
   --chart-3: 48 95% 60%;
   --chart-4: 142 70% 45%;
   --chart-5: 0 63% 50%;
+
+  /* Tonos vibrantes: un solo sitio para los acentos de tarjeta, brillo y borde. */
+  --tone-violet: 265 85% 62%;
+  --tone-blue: 217 92% 62%;
+  --tone-gold: 45 95% 55%;
+  --tone-emerald: 152 72% 48%;
+  --tone-rose: 348 85% 62%;
+  --tone-slate: 215 22% 66%;
+
+  /* Relleno base de las tarjetas nuevas (`Card`). */
+  --ui-pad: 1.5rem;
 
   --shadow-2xs: 0px 2px 8px 0px rgba(0,0,0,0.4);
   --shadow-xs: 0px 2px 8px 0px rgba(0,0,0,0.4);
@@ -185,18 +213,35 @@
   --shadow-2xl: 0px 24px 48px 0px rgba(0,0,0,0.7);
 }
 
+/*
+ * Ángulo animado del borde giratorio. Se registra como propiedad para que el
+ * navegador interpole el valor; sin `@property` el degradado cónico salta.
+ */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @layer base {
   * {
     @apply border-border;
   }
 
   html {
-    background-color: #0B1635;
+    background-color: #080F2A;
+    color-scheme: dark;
+    overscroll-behavior-y: none;
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased text-foreground;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    background-color: transparent;
+    min-height: 100dvh;
   }
 
   ::-webkit-scrollbar {
@@ -280,5 +325,1041 @@
   .border.active-elevate-2:not(.no-active-interaction-elevate)::after,
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Capa visual — superficies, auras y movimiento
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Fondo del lienzo: una sola capa fija detrás de todo (degradados + retícula + grano). */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #080F2A;
+  background-image:
+    radial-gradient(1100px 560px at 50% -12%, rgba(104, 72, 210, 0.24), transparent 72%),
+    radial-gradient(760px 460px at 90% 8%, rgba(52, 88, 205, 0.15), transparent 74%),
+    radial-gradient(820px 520px at 2% 98%, rgba(36, 60, 145, 0.16), transparent 74%);
+}
+
+.app-bg__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  background-image:
+    linear-gradient(to right, rgba(139, 156, 214, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 156, 214, 0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 10%, transparent 72%);
+}
+
+.app-bg__noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@layer utilities {
+  /* Superficie principal: degradado sutil + filo superior iluminado. */
+  .surface {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    background:
+      linear-gradient(180deg, rgba(139, 156, 214, 0.10), rgba(255, 255, 255, 0.014) 42%, rgba(3, 6, 18, 0.5)),
+      #101A38;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.075),
+      0 24px 52px -32px rgba(0, 0, 0, 0.95),
+      0 30px 70px -46px rgba(104, 72, 210, 0.55);
+  }
+
+  /* Filo de luz superior: da volumen al panel sin dibujar un borde duro. */
+  .surface::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(196, 208, 250, 0.45), transparent);
+  }
+
+  .surface-quiet {
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    backdrop-filter: blur(10px);
+  }
+
+  /* Panel con aura de color: --glow en formato HSL sin hsl(). */
+  .surface-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .surface-glow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      125% 95% at 50% -12%,
+      hsl(var(--glow, 263 62% 55%) / 0.24),
+      transparent 64%
+    );
+  }
+
+  /* Franja de color (tier, tipo de parche) pegada al borde del panel. */
+  .rail-left {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 9999px 0 0 9999px;
+    background: var(--tier, #8b9cd6);
+    box-shadow: 0 0 16px -2px var(--tier, #8b9cd6);
+  }
+
+  .ring-tier {
+    box-shadow:
+      0 0 0 2px var(--tier, #8b9cd6),
+      0 10px 26px -12px var(--tier, #8b9cd6);
+  }
+
+  /* Chips y etiquetas */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.125rem 0.625rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: #8e9dcb;
+  }
+
+  /* Botón con destello al pasar el ratón. */
+  .sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /*
+   * El destello va en `::before` a propósito: el botón ya usa `::after` para
+   * su capa de elevación al pasar el ratón, y las dos reglas se pisaban
+   * dejando una banda blanca quieta encima del texto.
+   */
+  .sheen::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -150%;
+    width: 45%;
+    transform: skewX(-18deg);
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .sheen:hover::before {
+    left: 150%;
+  }
+
+  /* Enlace de navegación con subrayado que crece. */
+  .nav-link {
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 1px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #7c5cd6, #8fb4ff);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .nav-link:hover::after,
+  .nav-link[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Foco de luz que sigue al ratón (usa --mx / --my). */
+  .spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      620px circle at var(--mx, 50%) var(--my, 25%),
+      rgba(124, 92, 214, 0.22),
+      transparent 62%
+    );
+  }
+
+  /* Marco de imagen con degradado y zoom suave. */
+  .media-frame {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media-frame img {
+    transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.5s ease;
+  }
+
+  .media-frame:hover img {
+    transform: scale(1.06);
+  }
+
+  .media-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 15, 42, 0.05) 0%,
+      rgba(8, 15, 42, 0.45) 58%,
+      rgba(6, 11, 30, 0.94) 100%
+    );
+  }
+
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 42%, transparent 100%);
+  }
+
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 55%, transparent 100%);
+  }
+
+  /* Esqueleto de carga. */
+  .skeleton {
+    background: linear-gradient(
+      100deg,
+      rgba(139, 156, 214, 0.08) 20%,
+      rgba(139, 156, 214, 0.18) 38%,
+      rgba(139, 156, 214, 0.08) 56%
+    );
+    background-size: 240% 100%;
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* Aparición al entrar en pantalla (lo activa el componente Reveal). */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * Aparición por atributo: la usa el observador global de Decor.tsx.
+   * Solo se activa con `.reveal-on` en <html>, así que sin JavaScript todo
+   * el contenido se ve desde el primer frame.
+   */
+  .reveal-on [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    /* Sin `will-change`: una página lista puede tener decenas de rejillas y
+       cada capa prometida cuesta memoria. El navegador ya compone la opacidad. */
+  }
+
+  .reveal-on [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .divider-glow {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(139, 156, 214, 0.28),
+      transparent
+    );
+  }
+
+  /*
+   * `text-primary` pinta texto y enlaces: usa el tono claro. El relleno de los
+   * botones sigue con `--primary`.
+   */
+  .text-primary {
+    color: hsl(var(--primary-text));
+  }
+
+  .hover\:text-primary:hover {
+    color: hsl(var(--primary-text));
+  }
+
+  .lift {
+    transition:
+      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .lift:hover {
+    transform: translateY(-3px);
+    border-color: rgba(139, 156, 214, 0.28);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
+      0 30px 60px -34px rgba(0, 0, 0, 0.98);
+  }
+
+  /* Auras de fondo: dos o tres manchas difusas que respiran muy despacio. */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  /*
+   * Manchas de color del fondo. Antes eran círculos con `filter: blur(72px)`
+   * animados: un desenfoque enorme repintado en cada frame que dejaba la
+   * portada a ~5 fps en equipos sin aceleración. La máscara radial da el mismo
+   * borde suave sin filtro.
+   */
+  .aurora span {
+    position: absolute;
+    display: block;
+    border-radius: 9999px;
+    opacity: 0.5;
+    -webkit-mask-image: radial-gradient(closest-side, #000 12%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 12%, rgba(0, 0, 0, 0.55) 55%, transparent 100%);
+    animation: aurora-drift 28s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  /* Retícula técnica, desvanecida hacia los bordes. */
+  .hairline-grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, rgba(139, 156, 214, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 156, 214, 0.06) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 18%, transparent 76%);
+    mask-image: radial-gradient(ellipse 72% 62% at 50% 0%, #000 18%, transparent 76%);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(139, 156, 214, 0.22);
+    background: rgba(139, 156, 214, 0.08);
+    backdrop-filter: blur(8px);
+  }
+
+  .h-display {
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .fade-up.d1 { animation-delay: 70ms; }
+  .fade-up.d2 { animation-delay: 140ms; }
+  .fade-up.d3 { animation-delay: 210ms; }
+  .fade-up.d4 { animation-delay: 280ms; }
+  .fade-up.d5 { animation-delay: 350ms; }
+
+  /* Entrada de cada página al cambiar de ruta. */
+  .page-enter {
+    animation: page-enter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes aurora-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3%, -4%, 0) scale(1.12); }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  from { background-position: 140% 0; }
+  to { background-position: -40% 0; }
+}
+
+@keyframes float-slow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+/* Foco visible y consistente en todo lo interactivo. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid rgba(139, 156, 214, 0.55);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-up,
+  .page-enter,
+  .aurora span,
+  .skeleton {
+    animation: none !important;
+  }
+
+  .sheen::before,
+  .media-frame img,
+  .reveal {
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .sheen:hover::before {
+    left: -150%;
+  }
+
+  .media-frame:hover img {
+    transform: none;
+  }
+
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .app-bg__noise {
+    opacity: 0.03;
+  }
+}
+
+/* ── Perfil: marcos, movimiento del banner y detalles ─────────────────────── */
+
+@keyframes pl-kenburns {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(var(--pl-kb-scale, 1.06)) translate3d(0, -1.6%, 0); }
+}
+
+@keyframes pl-avatar-zoom {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(var(--pl-av-scale, 1.08)) translate3d(0, -1.2%, 0); }
+}
+
+@keyframes pl-sweep {
+  from { transform: translate3d(-40%, 0, 0) rotate(8deg); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  to { transform: translate3d(230%, 0, 0) rotate(8deg); opacity: 0; }
+}
+
+@keyframes pl-frame-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Cometa: la cola se dibuja y se borra mientras da la vuelta al aro. */
+@keyframes pl-frame-dash {
+  to { stroke-dashoffset: -100; }
+}
+
+/* Chispas y brasas: cada punto enciende y apaga a su ritmo. */
+@keyframes pl-frame-twinkle {
+  0%, 100% { opacity: 0.18; transform: scale(0.7); }
+  45% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Supernova: un aro que se abre desde el borde y se apaga. */
+@keyframes pl-frame-wave {
+  0% { transform: scale(0.9); opacity: 0.65; }
+  70% { opacity: 0.14; }
+  100% { transform: scale(1.3); opacity: 0; }
+}
+
+/* Halo que respira sin desenfocar nada. */
+@keyframes pl-frame-breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
+}
+
+/*
+ * Decoraciones del banner.
+ *
+ * Todas las capas comparten una sola declaración de animación (`.bd-anim`) y
+ * cambian de nombre y duración con variables. Así el presupuesto de
+ * animaciones de la hoja no crece con cada decoración nueva.
+ */
+@keyframes bd-drift {
+  0%, 100% { transform: translate3d(-4%, 0, 0) scale(1); }
+  50% { transform: translate3d(6%, 4%, 0) scale(1.12); }
+}
+
+@keyframes bd-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  45% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes bd-grid {
+  from { background-position: 0 0; }
+  to { background-position: 42px 42px; }
+}
+
+@keyframes bd-scan {
+  from { transform: translateY(-120%); }
+  to { transform: translateY(560%); }
+}
+
+@keyframes bd-fall {
+  from { transform: translateY(-40px); }
+  to { transform: translateY(240px); }
+}
+
+@keyframes bd-rise {
+  from { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  to { transform: translateY(-240px); opacity: 0; }
+}
+
+@keyframes bd-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6%, -10%, 0); }
+}
+
+@keyframes bd-pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+@keyframes bd-wave {
+  0% { transform: scale(0.4); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes bd-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+
+@keyframes bd-glitch {
+  0%, 100% { transform: translateX(-8%); opacity: 0.2; }
+  50% { transform: translateX(8%); opacity: 0.9; }
+}
+
+/* Fundido al pasar a otro fondo de la galería del perfil. */
+/* Halo del avatar: solo late con el movimiento activo (nunca con «Quieto»). */
+@keyframes pl-avatar-aura {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.05);
+  }
+}
+
+.pl-avatar-aura {
+  animation: pl-avatar-aura 7s ease-in-out infinite;
+}
+
+@keyframes pl-banner-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pl-badge-shimmer {
+  from { transform: translateX(-140%); }
+  to { transform: translateX(140%); }
+}
+
+/* Rangos: el degradado del texto recorre el arcoíris de Aurora. */
+@keyframes rank-rainbow {
+  to { background-position: 300% 50%; }
+}
+
+/*
+ * Ángulo del degradado del nombre del rango. Registrado con @property para
+ * que el navegador pueda animarlo: un `<angle>` de verdad, no texto que se
+ * reinterpreta en cada fotograma.
+ */
+@property --rank-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 100deg;
+}
+
+/* Títulos de rango: un brillo cruza el nombre muy despacio. */
+@keyframes rank-title-sheen {
+  from { background-position: 0% 50%; }
+  to { background-position: 200% 50%; }
+}
+
+/* Épico y Leyenda: el ángulo del degradado gira alrededor del texto. */
+@keyframes rank-title-turn {
+  to { --rank-angle: 460deg; }
+}
+
+/* Halo del rango que respira con su segundo tono. */
+@keyframes rank-title-glow {
+  0%, 100% { filter: drop-shadow(0 0 3px color-mix(in srgb, var(--rank-c2, #8e9dcb) 55%, transparent)); }
+  50% { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rank-c2, #8e9dcb) 85%, transparent)); }
+}
+
+/* Aurora: el arcoíris cambia de tono mientras fluye. */
+@keyframes rank-title-hue {
+  to { filter: hue-rotate(360deg); }
+}
+
+/* Eclipse: el nombre hierve en violeta sin moverse del sitio. */
+@keyframes rank-title-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(139, 107, 232, 0.55)); }
+  50% { filter: drop-shadow(0 0 11px rgba(192, 132, 252, 0.95)); }
+}
+
+/* El rango actual del camino delata su posición con un pulso suave. */
+@keyframes rank-node-ping {
+  0% { box-shadow: 0 0 0 0 var(--rank-glow, rgba(167, 139, 250, 0.45)); }
+  70%, 100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* Eclipse: el halo violeta late despacio, sin mover el contenido. */
+@keyframes rank-spell {
+  0%, 100% { box-shadow: inset 0 0 0 1px rgba(139, 107, 232, 0.45), 0 0 16px -8px rgba(88, 28, 235, 0.9); }
+  50% { box-shadow: inset 0 0 0 1px rgba(192, 132, 252, 0.8), 0 0 24px -6px rgba(124, 58, 237, 0.95); }
+}
+
+@keyframes pl-confetti {
+  0% { transform: translate3d(0, -12vh, 0) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate3d(var(--pl-drift, 0px), 104vh, 0) rotate(660deg); opacity: 0; }
+}
+
+@layer utilities {
+  .pl-kenburns {
+    animation: pl-kenburns var(--pl-kb-duration, 26s) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .pl-sweep {
+    animation: pl-sweep var(--pl-sweep-duration, 15s) linear infinite;
+    will-change: transform;
+  }
+
+  .pl-avatar-zoom {
+    animation: pl-avatar-zoom var(--pl-av-duration, 22s) ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  .pl-frame-spin {
+    animation: pl-frame-spin 9s linear infinite;
+  }
+
+  .pl-banner-in {
+    animation: pl-banner-in 900ms ease-out both;
+  }
+
+  .pl-frame-spin-slow {
+    animation: pl-frame-spin 16s linear infinite;
+  }
+
+  .pl-frame-dash {
+    animation: pl-frame-dash 3s linear infinite;
+  }
+
+  .pl-frame-twinkle {
+    animation: pl-frame-twinkle 2.6s ease-in-out infinite;
+  }
+
+  .pl-frame-wave {
+    animation: pl-frame-wave 3s ease-out infinite;
+  }
+
+  .pl-frame-breathe {
+    animation: pl-frame-breathe 4.5s ease-in-out infinite;
+  }
+
+  .pl-frame-spin-reverse {
+    animation: pl-frame-spin 12s linear infinite reverse;
+  }
+
+  /* Miniaturas y rejillas: el marco se pinta quieto. */
+  .pl-frame-still,
+  .pl-frame-still * {
+    animation: none !important;
+  }
+
+  /* Una sola animación para todas las capas de la decoración del banner. */
+  .bd-anim {
+    animation: var(--bd-name) var(--bd-dur, 12s) var(--bd-ease, linear) infinite;
+  }
+
+  /* Miniaturas del selector: la decoración se pinta quieta. */
+  .bd-still,
+  .bd-still * {
+    animation: none !important;
+  }
+
+  /* Brillo que recorre las insignias al pasar el mouse. */
+  .pl-badges > * {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pl-badges > *::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: translateX(-140%);
+  }
+
+  .pl-badges:hover > *::after {
+    animation: pl-badge-shimmer 0.85s ease-out;
+  }
+
+  /* Texto con degradado en movimiento: el rango más alto del hub. */
+  .rank-rainbow-text {
+    background-image: linear-gradient(100deg, #ff6b8a, #ffc371, #a3f7bf, #6ec6ff, #c084fc, #ff6b8a);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: rank-rainbow 7s linear infinite;
+  }
+
+  /* Conjuro negro: solo sombra, el texto no se mueve. */
+  .rank-spell {
+    animation: rank-spell 4.5s ease-in-out infinite;
+  }
+
+  /*
+   * Nombre del rango: los dos tonos de la rareza viajan en `--rank-c1` y
+   * `--rank-c2`, y el centro del degradado lleva una banda casi blanca que se
+   * lee como metal pulido.
+   *
+   * El color de respaldo va fuera del `@supports`: si un navegador no recorta
+   * el fondo a las letras, el nombre se sigue leyendo en lugar de quedar
+   * invisible.
+   */
+  .rank-title {
+    color: var(--rank-c1, #c7d3f5);
+  }
+
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    .rank-title {
+      background-image: linear-gradient(
+        var(--rank-angle, 100deg),
+        var(--rank-c1, #c7d3f5) 0%,
+        var(--rank-c2, #8e9dcb) 30%,
+        color-mix(in srgb, var(--rank-c2, #8e9dcb) 45%, white) 50%,
+        var(--rank-c2, #8e9dcb) 70%,
+        var(--rank-c1, #c7d3f5) 100%
+      );
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Hasta el rango más bajo se mueve, muy despacio: así se ve que el color
+     está vivo y no un degradado fijo. */
+  .rank-title--comun {
+    animation: rank-title-sheen 18s linear infinite;
+  }
+
+  .rank-title--poco-comun {
+    animation: rank-title-sheen 12s linear infinite;
+  }
+
+  .rank-title--raro {
+    animation: rank-title-sheen 8s linear infinite, rank-title-glow 3.6s ease-in-out infinite;
+  }
+
+  /* Épico: el degradado gira en lugar de desfilar; oro con banda de metal. */
+  .rank-title--epico {
+    background-size: 100% 100%;
+    animation: rank-title-turn 9s linear infinite, rank-title-glow 3s ease-in-out infinite;
+  }
+
+  /* Leyenda: giro más rápido y halo más intenso. */
+  .rank-title--legendario {
+    background-size: 100% 100%;
+    animation: rank-title-turn 6.5s linear infinite, rank-title-glow 2.4s ease-in-out infinite;
+  }
+
+  /* Eclipse: el nombre hierve en violeta sin cambiar de posición. */
+  .rank-title--mitico {
+    animation: rank-title-sheen 5s linear infinite, rank-title-pulse 4.2s ease-in-out infinite;
+  }
+
+  /* Aurora: el arcoíris fluye y además cambia de tono. */
+  .rank-title--divino {
+    background-image: linear-gradient(100deg, #ff6b8a, #ffc371, #a3f7bf, #6ec6ff, #c084fc, #ff6b8a);
+    background-size: 300% 100%;
+    animation: rank-rainbow 4.5s linear infinite, rank-title-hue 12s linear infinite;
+  }
+
+  .rank-node-current {
+    animation: rank-node-ping 3.2s ease-out infinite;
+  }
+
+  .pl-confetti-piece {
+    animation: pl-confetti var(--pl-fall, 3.2s) cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+  }
+}
+
+/*
+ * El movimiento del perfil es un ajuste explícito con su propia opción
+ * "Quieto", así que no se apaga desde el sistema operativo: si Windows tiene
+ * desactivados los efectos de animación, el banner debe seguir moviéndose
+ * cuando el perfil lo pide. Solo el confeti de subida de nivel se mantiene
+ * desactivado para quien pide menos movimiento.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .pl-confetti-piece {
+    animation: none !important;
+  }
+
+  /*
+   * Los títulos de rango NO se apagan con «menos movimiento»: el color en
+   * marcha es la única seña de la rareza y venía siendo lo primero que
+   * desaparecía en los equipos con las animaciones de Windows desactivadas.
+   * El resto de la página sí respeta el ajuste.
+   */
+  .rank-spell {
+    animation: none !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Tarjetas: borde giratorio, foco del ratón, inclinación y densidad
+   Técnicas copiadas de goodui y Magic UI, reescritas sobre nuestra capa
+   `.surface` para no añadir otra librería de componentes.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+@layer utilities {
+  /* Contenedor de las piezas de tarjeta. */
+  .card {
+    position: relative;
+  }
+
+  /* Borde cónico que gira. Se pinta como un anillo con máscara, no como fondo. */
+  .card-beam__ring {
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: conic-gradient(
+      from var(--angle),
+      transparent 0turn,
+      transparent 0.58turn,
+      hsl(var(--beam, 265 85% 62%) / 0.08) 0.72turn,
+      hsl(var(--beam, 265 85% 62%) / 0.95) 0.86turn,
+      hsl(var(--beam2, 217 92% 62%) / 0.95) 0.94turn,
+      transparent 1turn
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    animation: beam-spin 5.5s linear infinite;
+    /* Quieto no repinta: el degradado cónico solo se anima con el puntero. */
+    animation-play-state: paused;
+  }
+
+  .card-beam:hover .card-beam__ring,
+  .card-beam:focus-within .card-beam__ring,
+  .card-beam[data-beam="always"] .card-beam__ring {
+    opacity: 1;
+    animation-play-state: running;
+  }
+
+  /* Foco de luz que sigue al puntero. Usa --mx / --my que escribe <Card>. */
+  .card-spot {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      220px circle at var(--mx, 50%) var(--my, 0%),
+      hsl(var(--glow, 265 85% 62%) / 0.2),
+      transparent 68%
+    );
+  }
+
+  .card-has-spot:hover .card-spot,
+  .card-has-spot:focus-within .card-spot {
+    opacity: 1;
+  }
+
+  /* Inclinación 3D suave. Sustituye a `.lift` en la misma tarjeta. */
+  .card-tilt {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  .card-tilt:hover {
+    transform:
+      perspective(900px)
+      rotateX(var(--rx, 0deg))
+      rotateY(var(--ry, 0deg))
+      translateY(-4px);
+    transition-duration: 0.08s;
+  }
+
+  /* Barra de progreso de lectura, arriba del todo. */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      hsl(var(--tone-violet)),
+      hsl(var(--tone-blue)) 55%,
+      hsl(var(--tone-emerald))
+    );
+    box-shadow: 0 0 12px -2px hsl(var(--tone-violet) / 0.8);
+    transition: opacity 0.25s ease;
+  }
+
+  /* Barra de progreso con el tono del campeón (usa --tone). */
+  .tone-bar {
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--tone, 265 85% 62%) / 0.55),
+      hsl(var(--tone, 265 85% 62%))
+    );
+  }
+
+}
+
+@keyframes beam-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* La transición de estado (idioma, densidad, filtros) dura un parpadeo. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-beam__ring {
+    animation: none !important;
+  }
+
+  .card-beam:hover .card-beam__ring,
+  .card-beam[data-beam="always"] .card-beam__ring {
+    opacity: 0;
+  }
+
+  .card-tilt,
+  .card-tilt:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .scroll-progress {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 }
