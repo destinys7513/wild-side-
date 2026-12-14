@@ -1,0 +1,35 @@
+name: Sync Wild Rift content
+
+on:
+  schedule:
+    # Una pasada al día. Los parches se publican sin aviso; el bot compara y
+    # solo escribe lo que cambió.
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+# Si dos pasadas coinciden, la segunda espera: nunca escriben a la vez.
+concurrency:
+  group: sync-wildrift
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Sincronizar parches, eventos, campeones, objetos y runas
+        run: node scripts/sync-wildrift.mjs
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+
+      # Los PNG nuevos (objetos o runas recién añadidos) se publican aquí.
+      - name: Publicar iconos en Supabase Storage
+        run: node scripts/upload-assets.mjs
+        env:
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
