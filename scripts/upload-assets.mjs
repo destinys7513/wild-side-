@@ -18,6 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PROJECT_REF = process.env.SUPABASE_PROJECT_REF ?? "msogpfwzgitkvbppcdcj";
 const DRY_RUN = process.argv.includes("--dry-run");
 const BUCKET = process.env.SUPABASE_ASSETS_BUCKET ?? "assets";
 
@@ -38,8 +39,10 @@ function loadEnv() {
 }
 
 function supabaseUrl() {
-  const url = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL ?? "";
-  if (!url) throw new Error("Falta SUPABASE_URL (o VITE_SUPABASE_URL en .env.local).");
+  const url =
+    process.env.SUPABASE_URL ??
+    process.env.VITE_SUPABASE_URL ??
+    `https://${PROJECT_REF}.supabase.co`;
   return url.replace(/\/+$/, "");
 }
 
