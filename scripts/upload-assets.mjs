@@ -145,9 +145,11 @@ async function main() {
       .map((name) => ({ key: `${folder}/${name}`, file: path.join(dir, name) }));
   });
 
+  // Sin iconos descargados no hay nada que subir: no es un fallo. Pasa cuando el
+  // sync no encontró objetos ni runas nuevas y no descargó nada.
   if (files.length === 0) {
-    console.error("No hay iconos en public/items ni en public/runes. Ejecuta antes el sync.");
-    process.exit(1);
+    console.log("No hay iconos nuevos que publicar. Nada que hacer.");
+    return;
   }
 
   console.log(`→ Publicando ${files.length} iconos en Supabase Storage…`);
