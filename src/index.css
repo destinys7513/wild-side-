@@ -1363,3 +1363,19 @@
     animation: none;
   }
 }
+
+/* En móvil, los campos con letra de 14 px hacen que Safari en iPhone agrande la pantalla al tocarlos. 16 px lo evita. En escritorio no cambia nada. */
+@media (max-width: 767px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  /* Chips y etiquetas: un poco más altos para que el dedo acierte. */
+  .chip {
+    min-height: 2.25rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}

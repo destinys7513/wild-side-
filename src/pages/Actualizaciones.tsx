@@ -33,6 +33,7 @@ import { localizeText, patchTypeName } from "@/lib/gameTerms";
 import { changeLabel, parsePatchChanges, type ChangeKind } from "@/lib/patchChanges";
 import { patchCover, type PatchCover } from "@/lib/patchArt";
 import { useI18n } from "@/lib/i18n";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const patchGradients: Record<string, string> = {
   "gradient-purple": "from-purple-900/80 to-indigo-900/80",
@@ -167,6 +168,8 @@ export default function Actualizaciones() {
   const [selectedType, setSelectedType] = useState("Todos");
   const [sortBy, setSortBy] = useState<"date" | "type">("date");
   const [viewMode, setViewMode] = useState<"cards" | "list">("cards");
+  const isMobile = useIsMobile();
+  const [mobileLimit, setMobileLimit] = useState(20);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<DisplayItem | null>(null);
 
@@ -177,6 +180,11 @@ export default function Actualizaciones() {
   const [loading, setLoading] = useState(true);
   const [onlyWatched, setOnlyWatched] = useState(false);
   const { watchlist } = useWatchlist();
+
+  // Al cambiar de filtro se vuelve a empezar por las 20 primeras.
+  useEffect(() => {
+    setMobileLimit(20);
+  }, [searchQuery, selectedType, sortBy, onlyWatched]);
 
   useEffect(() => {
     async function load() {
@@ -307,7 +315,11 @@ export default function Actualizaciones() {
       return a.type.localeCompare(b.type);
     });
 
-  const grouped = filtered.reduce((acc, item) => {
+  // En móvil la lista se carga de 20 en 20: 111 tarjetas seguidas son 44.000 px
+  // de scroll. En escritorio se ven todas, como siempre.
+  const visible = isMobile ? filtered.slice(0, mobileLimit) : filtered;
+
+  const grouped = visible.reduce((acc, item) => {
     const monthKey = item.date.slice(0, 7);
     if (!acc[monthKey]) acc[monthKey] = [];
     acc[monthKey].push(item);
@@ -636,6 +648,23 @@ export default function Actualizaciones() {
                 )}
               </section>
             ))}
+          </div>
+        )}
+
+        {/* Solo en móvil: la lista se abre de 20 en 20. */}
+        {isMobile && filtered.length > mobileLimit && (
+          <div className="mt-8 flex flex-col items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setMobileLimit((limit) => limit + 20)}
+              data-testid="updates-load-more"
+              className="rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/10"
+            >
+              {t("updates.loadMore")}
+            </button>
+            <span className="text-xs text-[#8593BF]">
+              {t("updates.remaining", { count: filtered.length - mobileLimit })}
+            </span>
           </div>
         )}
 

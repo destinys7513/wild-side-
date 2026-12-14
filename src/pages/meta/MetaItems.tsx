@@ -16,6 +16,7 @@ import {
 import { decodeItem, itemShareUrl } from "@/lib/customItemShare";
 import { itemName, roleName, typeName } from "@/lib/gameTerms";
 import { useI18n } from "@/lib/i18n";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const tierColors: Record<string, string> = {
   "S+": "bg-yellow-500/20 text-yellow-400 border-yellow-500/30",
@@ -120,6 +121,8 @@ function ItemTierBadge({ item, onRefresh }: { item: ItemEntry; onRefresh: () => 
 
 export default function MetaItems() {
   const { t, lang } = useI18n();
+  // Solo se dibuja una de las dos vistas: la tabla (PC) o las filas (móvil).
+  const isMobile = useIsMobile();
   const patch = useLatestPatch();
 
   useEffect(() => {
@@ -420,6 +423,7 @@ export default function MetaItems() {
         </div>
 
         <div className="surface rounded-xl border border-white/10 overflow-hidden">
+          {!isMobile && (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -469,6 +473,41 @@ export default function MetaItems() {
               </tbody>
             </table>
           </div>
+          )}
+
+          {/* En móvil cada objeto va en una fila ancha: se ve todo sin arrastrar de lado. */}
+          {isMobile && (
+          <div className="divide-y divide-white/5" data-testid="item-cards-movil">
+            {filteredItems.map((item) => (
+              <div
+                key={item.id}
+                className="flex items-center gap-2.5 px-3 py-2.5"
+                style={{ boxShadow: `inset 3px 0 0 0 ${tierColor(item.tier)}` }}
+              >
+                <ItemIcon item={item} />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="min-w-0 text-sm font-medium leading-snug text-white">{itemName(item.name, lang)}</span>
+                    {isAdmin ? (
+                      <ItemTierBadge item={item} onRefresh={async () => { const data = await fetchItems(); setItems(data); }} />
+                    ) : (
+                      <span className={`flex-none rounded-full border px-2 py-0.5 text-[10px] font-bold ${tierColors[item.tier]}`}>
+                        {item.tier}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 truncate whitespace-nowrap text-[11px] text-[#8E9DCB]">
+                    {roleName(item.role, lang)}{" · "}{typeName(item.type, lang)}{" · "}{item.cost ? item.cost.toLocaleString(lang === "es" ? "es-ES" : "en-GB") : "—"}
+                  </div>
+                </div>
+                <div className="w-16 flex-none text-right">
+                  <div className="text-sm font-semibold text-[#B9C6EE] tabular-nums">{item.winrate}%</div>
+                  <div className="truncate text-[11px] text-[#9FAEDC] tabular-nums">{item.usage}% {t("common.usage")}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+          )}
         </div>
       </div>
     </div>

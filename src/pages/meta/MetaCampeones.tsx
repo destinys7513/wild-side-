@@ -16,6 +16,7 @@ import { Reveal, Skeleton } from "@/components/visual/Decor";
 import { Card } from "@/components/visual/Card";
 import { withViewTransition } from "@/lib/viewTransition";
 import { useWatchlist } from "@/lib/watchlist";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { roleName } from "@/lib/gameTerms";
 import { useI18n } from "@/lib/i18n";
 
@@ -123,6 +124,8 @@ function TierEditCell({ champ, onRefresh }: { champ: ChampionEntry; onRefresh: (
 
 export default function MetaCampeones() {
   const { t, lang } = useI18n();
+  // Solo se dibuja una de las dos vistas: la tabla (PC) o las filas (móvil).
+  const isMobile = useIsMobile();
   const patch = useLatestPatch();
 
   useEffect(() => {
@@ -419,6 +422,7 @@ export default function MetaCampeones() {
         {/* Table */}
         <Reveal delay={70}>
         <div className="surface overflow-hidden rounded-xl">
+          {!isMobile && (
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
@@ -493,6 +497,71 @@ export default function MetaCampeones() {
               </tbody>
             </table>
           </div>
+          )}
+
+          {/* En móvil cada campeón va en una fila ancha: se ve todo sin arrastrar de lado. */}
+          {isMobile && (
+          <div className="divide-y divide-white/5" data-testid="champion-cards-movil">
+            {filtered.map((champ, i) => (
+              <div
+                key={champ.id}
+                className="flex items-center gap-2.5 px-3 py-2.5"
+                style={{ boxShadow: `inset 3px 0 0 0 ${tierColor(champ.tier)}` }}
+              >
+                <span className="w-4 flex-none text-xs text-[#8E9DCB] tabular-nums">{i + 1}</span>
+                <Link href={`/meta/campeones/${slugify(champ.name)}`}>
+                  <span className="flex min-w-0 cursor-pointer items-center gap-2.5">
+                    <ChampionIcon imageUrl={champ.image_url} icon={champ.icon} name={champ.name} tier={champ.tier} />
+                  </span>
+                </Link>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <Link href={`/meta/campeones/${slugify(champ.name)}`}>
+                      <span className="cursor-pointer truncate text-sm font-medium text-white">
+                        {champ.name}
+                      </span>
+                    </Link>
+                    {isAdmin ? (
+                      <TierEditCell champ={champ} onRefresh={async () => { const data = await fetchChampions(); setChampions(data); }} />
+                    ) : (
+                      <span className={`inline-block flex-none rounded-full border px-2 py-0.5 text-[10px] font-bold ${tierColors[champ.tier]}`}>
+                        {champ.tier}
+                      </span>
+                    )}
+                  </div>
+                  <div className="mt-0.5 truncate text-[11px] text-[#8E9DCB]">{roleName(champ.role, lang)}</div>
+                </div>
+                <div className="w-[72px] flex-none text-right text-[11px] leading-4 text-[#8E9DCB] tabular-nums">
+                  <div className="truncate">{champ.pickrate}% {t("common.pickrateShort")}</div>
+                  <div className="truncate">{champ.banrate}% {t("common.banrateShort")}</div>
+                </div>
+                <div className="w-14 flex-none text-right">
+                  <div
+                    className={`text-sm font-semibold tabular-nums ${
+                      champ.winrate >= 52 ? "text-green-400" : champ.winrate >= 49 ? "text-[#D5DEF8]" : "text-red-400"
+                    }`}
+                  >
+                    {champ.winrate}%
+                  </div>
+                  <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="h-full rounded-full"
+                      style={{
+                        width: `${Math.min(100, Math.max(4, (champ.winrate - 40) * 5))}%`,
+                        background:
+                          champ.winrate >= 52
+                            ? "linear-gradient(90deg,#1F9D63,#34D399)"
+                            : champ.winrate >= 49
+                              ? "linear-gradient(90deg,#5B3FA8,#8B6BE8)"
+                              : "linear-gradient(90deg,#9F1239,#F87171)",
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          )}
           {filtered.length === 0 && (
             <div className="py-12 text-center text-[#8E9DCB]">
               {onlyWatched && !search

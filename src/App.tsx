@@ -4,6 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import MobileTabBar from "@/components/layout/MobileTabBar";
+import InstallPrompt from "@/components/layout/InstallPrompt";
 import CommandPalette from "@/components/layout/CommandPalette";
 import { RevealObserver, ScrollProgress } from "@/components/visual/Decor";
 import { AuthProvider } from "@/contexts/AuthContext";
@@ -73,6 +75,10 @@ function Router() {
         </div>
       </Suspense>
       <Footer />
+      {/* Hueco para que la barra inferior no tape el pie en móvil. */}
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <MobileTabBar />
+      <InstallPrompt />
       <CommandPalette />
     </>
   );

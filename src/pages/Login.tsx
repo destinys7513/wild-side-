@@ -303,13 +303,13 @@ export default function Login() {
                 setForgotFeedback(null);
                 setForgotOpen(true);
               }}
-              className="text-[#9FAEDC] hover:text-[#B9C6EE] text-xs underline-offset-2 hover:underline"
+              className="py-2 text-[#9FAEDC] text-xs underline-offset-2 hover:text-[#B9C6EE] hover:underline md:py-0"
             >
               ¿Olvidaste tu contraseña?
             </button>
             <div className="text-[#8E9DCB] text-xs">
               ¿Sigues sin poder entrar?{" "}
-              <button type="button" onClick={openSupport} className="text-primary hover:underline">
+              <button type="button" onClick={openSupport} className="py-2 text-primary hover:underline md:py-0">
                 Habla con soporte
               </button>
             </div>

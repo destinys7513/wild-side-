@@ -372,7 +372,7 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden bg-[#080F2A]/98 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-1">
+          <div className="md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain bg-[#080F2A]/98 backdrop-blur-xl border-t border-white/10 px-4 py-4 space-y-1">
             {navItems.map((link) => (
               <Link key={link.href} href={link.href} data-testid={`mobile-link-${link.label.toLowerCase()}`}>
                 <span
